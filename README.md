@@ -17,13 +17,11 @@ rgpui 生态的扩展组件库，按需启用 feature，不引入用不到的依
 
 ## 安装
 
-> 发布状态：仓库版本已升到 `0.2.0`，但 crates.io 索引当前仍只有 `0.1.0`（0.2.0 尚未发布成功）。发布完成前可先用 git 依赖：
+> 版本说明：当前发布版本为 `0.2.0`。若本地 registry 索引尚未同步，可临时使用 git 依赖：
 >
 > ```toml
 > rgpui-extra = { git = "https://github.com/launcher-rs/rgpui-extra.git", features = ["updater"] }
 > ```
->
-> 下面的 `0.2` 示例以发布完成后为准。
 
 ```toml
 [dependencies]
