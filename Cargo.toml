@@ -1,6 +1,6 @@
 [package]
 name = "rgpui-extra"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "Apache-2.0"
 description = "rgpui 生态的官方扩展库：当前提供 GitHub Release 更新组件（可选 feature，默认不回流）"
@@ -34,4 +34,7 @@ reqwest = { version = "0.13", default-features = false, features = ["blocking", 
 zip = { version = "2", optional = true }
 flate2 = { version = "1", optional = true }
 tar = { version = "0.4", optional = true }
-rgpui = { version = "1.8.3", optional = true }
+# 显式 1.x 区间：允许 1.8.3 及之后所有 1.x（含 1.9 开发版）。
+# 注意：git/path 形式的开发版必须在使用方 workspace 根用 [patch.crates-io] 统一 source，
+# 否则 crates.io 版与 git 版是两个不同的 crate，类型无法互通。详见 README。
+rgpui = { version = ">=1.8.3, <2", optional = true }

@@ -9,7 +9,7 @@
 **API 稳定后发布到 crates.io**，这是默认路径，不是例外。
 
 - 孵化期（API 仍在变动）：用 git 源依赖，本地联调可用 `[patch]` 指向 checkout 目录。这一阶段是暂时的，不是永久策略。
-- 稳定期（API 冻结、有实际使用）：发布 crates.io，使用方改用语义化版本依赖（如 `rgpui-extra = "0.1"`），享受版本锁定与 docs.rs 文档。
+- 稳定期（API 冻结、有实际使用）：发布 crates.io，使用方改用语义化版本依赖（如 `rgpui-extra = "0.2"`），享受版本锁定与 docs.rs 文档。
 - 回流的组件才跳过发布：如果某组件确定要进 rgpui 主库，则不为它单独发版，避免留下废弃负担。
 
 单 crate 发布只有一个包名，不产生"多 crate 名称太多"的问题；发布收益（可复现构建、版本语义、外部可发现性）大于维护成本。
@@ -58,6 +58,7 @@
 - 所有组件的 feature 默认关闭，由使用方显式开启；`default` 恒为空。
 - 任何组件都必须提供 feature gate，使用方只为自己用到的部分付出编译成本。
 - CLI 程序不要开启 `ui` feature，即可完全不引入 rgpui。
+- `ui` feature 的 rgpui 依赖写为 `>=1.8.3, <2`，覆盖 1.x 正式版；使用方若基于 rgpui 的 git 开发版（如 `feat/1.9.0`），应在自己 workspace 根用 `[patch.crates-io] rgpui = { git = ..., branch = ... }` 把 crates.io 源替换为同一个 git 源，使全图只有一份 rgpui 类型。**不要把本 crate 源码复制进使用方仓库改依赖**，那会带来长期同步负担。
 
 ## 四、定期审查
 
