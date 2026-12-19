@@ -37,4 +37,7 @@ tar = { version = "0.4", optional = true }
 # 显式 1.x 区间：允许 1.8.3 及之后所有 1.x（含 1.9 开发版）。
 # 注意：git/path 形式的开发版必须在使用方 workspace 根用 [patch.crates-io] 统一 source，
 # 否则 crates.io 版与 git 版是两个不同的 crate，类型无法互通。详见 README。
-rgpui = { version = ">=1.8.3, <2", optional = true }
+# 关闭 default：库只使用核心 UI 元素，不需要 font-kit / wayland / x11 / svg 等应用侧能力；
+# 这些应由使用方在其平台入口显式启用。否则本库会把 SVG 光栅化栈（resvg/usvg）等
+# 强加给所有下游，包括纯终端 TUI 构建。
+rgpui = { version = ">=1.8.3, <2", optional = true, default-features = false }
